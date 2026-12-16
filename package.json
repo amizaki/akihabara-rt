@@ -1,0 +1,21 @@
+{
+  "name": "akihabara-walk",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "esbuild": "0.25.11",
+    "fflate": "0.8.2",
+    "meshoptimizer": "0.24.0",
+    "three": "0.180.0"
+  },
+  "description": "A real-time, offline walk through Tokyo’s Akihabara district in Three.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/traverse.mjs && node tests/connections.mjs",
+    "test:assets": "node tests/stats.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

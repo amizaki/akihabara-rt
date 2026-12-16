@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10141b">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="walk.css">
+<title>秋葉原 · 雨の電気街</title>
+</head>
+<body>
+<svg id="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4q0-2 2.1-.85L21 11q1.7 1 0 2L8.1 20.85Q6 22 6 20Z"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><rect x="5" y="4" width="4.9" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4.9" height="16" rx="1" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="restart" viewBox="0 0 24 24"><path d="M6 6a8.1 8.1 0 1 1-1.6 9M5 2v5.7h5.5"/></symbol>
+ <symbol id="film" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-3.6v11.2L16 14z"/></symbol>
+ <symbol id="free" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M15.6 8.4 13.8 14l-5.5 1.7L10 10z"/></symbol>
+ <symbol id="setting" viewBox="0 0 24 24"><path d="M3 6h5m5 0h8M3 12h9m5 0h4M3 18h3m5 0h10"/><circle cx="10.5" cy="6" r="2.1"/><circle cx="14.5" cy="12" r="2.1"/><circle cx="8.5" cy="18" r="2.1"/></symbol>
+ <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+ <symbol id="wide" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+ <symbol id="sun" viewBox="0 0 24 24"><path d="M12 1v2.8m0 16.4V23M1 12h2.8m16.4 0H23M4.1 4.1l2.1 2.1m11.6 11.6 2.1 2.1m0-15.8-2.1 2.1M6.2 17.8l-2.1 2.1"/><circle cx="12" cy="12" r="4.8"/></symbol>
+ <symbol id="after" viewBox="0 0 24 24"><path d="M5.8 16a3.75 3.75 0 0 1-.1-7.5 6.15 6.15 0 0 1 11.8 1.2 3.3 3.3 0 1 1 1.2 6.3H6ZM8 19l-.6 2m5-2-.6 2M18 2v2m4.5 2-1.6 1"/></symbol>
+ <symbol id="rain" viewBox="0 0 24 24"><path d="M5.9 14a3.55 3.55 0 1 1 .1-7.1A6 6 0 0 1 17.6 8a3.1 3.1 0 1 1 1.1 6ZM8 17l-1.7 4m6.7-4-1.7 4m6.7-4-1.7 4"/></symbol>
+ <symbol id="cloud" viewBox="0 0 24 24"><path d="M6 18a4.6 4.6 0 1 1 1.3-9 6.1 6.1 0 0 1 11.5 2.1A3.45 3.45 0 0 1 19 18Z"/></symbol>
+ <symbol id="fog" viewBox="0 0 24 24"><path d="M3 7h12m3 0h2M1 12h8m3 0h11M4 17h14m3 0h1"/></symbol>
+ <symbol id="mapIcon" viewBox="0 0 24 24"><path d="m2 5 6.8-2 6.4 2L22 3v16l-6.8 2-6.4-2L2 21zM8.8 3v16M15.2 5v16"/></symbol>
+ <symbol id="path" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="6" r="2.4"/><path d="M8.5 18h9a3 3 0 0 0 0-6h-11a3 3 0 0 1 0-6h9"/></symbol>
+ <symbol id="rise" viewBox="0 0 24 24"><path d="M12 19V4m-6 7 6-7 6 7"/></symbol>
+ <symbol id="nextIcon" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></symbol>
+ <symbol id="skip" viewBox="0 0 24 24"><path d="M18 5v14M6 6l9 6-9 6z"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="more" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="point" viewBox="0 0 24 24"><path d="M12 22s7.45-7.1 7.45-13A7.45 7.45 0 1 0 4.55 9C4.55 14.9 12 22 12 22Z"/><circle cx="12" cy="9.4" r="2.75"/></symbol>
+ <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-14 20 0-10 14-20 0Z"/><circle cx="12" cy="12" r="2.7"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9c2 1.6 2 4.4 0 6m3-9c3.8 3 3.8 9 0 12"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 1 5 5m0-5-5 5"/></symbol>
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+</svg>
+<canvas id="scene" tabindex="0" aria-label="秋叶原实时三维街区"></canvas>
+<div id="hud" hidden>
+ <header class="bar">
+  <button id="signature" class="brand" data-open="credits" title="作品与取景资料">
+   <span class="station"><span>H</span>16</span>
+   <span class="wordmark"><b lang="ja">秋葉原</b><small>AKIHABARA</small></span>
+  </button>
+  <nav class="glass mode" aria-label="摄像机模式">
+   <button id="tour" title="自动沿摄影轨迹游览 · V" data-icon="film" aria-pressed="true">游览视角</button>
+   <button id="pilot" title="自由移动与环顾 · V" data-icon="free" aria-pressed="false">自由视角</button>
+  </nav>
+  <div class="tools">
+   <button id="atmosphere" class="glass" data-open="skyPanel" title="天气与时间">
+    <span id="weatherIcon"></span><span id="wx">雨后</span><span class="rule"></span><b id="hm">16:36</b><span data-icon="more"></span>
+   </button>
+   <button id="soundButton" class="glass square" title="开启环境声" aria-label="开启环境声" data-icon="mute"></button>
+   <button id="options" class="glass square" data-open="settings" title="显示与操作" aria-label="显示与操作" data-icon="setting"></button>
+   <button class="glass square" id="wideButton" title="全屏 · F" aria-label="全屏" data-icon="wide"></button>
+  </div>
+ </header>
+ <div id="bottom">
+  <section id="journey" aria-label="镜头控制">
+   <div class="legend">
+    <button class="selectRoute" id="routeButton" data-open="routes" title="查看全部自动路线">
+     <span id="lineName">A</span><strong id="routeName">日比谷线 · 电器街 · 中央通</strong><span data-icon="more"></span>
+    </button>
+    <span id="place"></span>
+   </div>
+   <div class="transport">
+    <button id="go" data-icon="pause" class="bigPlay" title="播放或暂停 · 空格" aria-label="播放或暂停"></button>
+    <button id="prev" class="small" data-icon="skip" title="上一站" aria-label="上一站"></button>
+    <button id="next" class="small" data-icon="skip" title="下一站" aria-label="下一站"></button>
+    <span id="here">00:00</span>
+    <div id="scrubber">
+     <div id="marks"></div>
+     <input id="scrub" type="range" min="0" max="10000" step="1" value="0" aria-label="路线进度">
+     <output id="preview" hidden></output>
+    </div>
+    <span id="duration">05:23</span>
+    <button id="rate" class="rate" title="游览速度">1×</button>
+    <button class="small routeList" id="allRoutes" title="浏览路线" aria-label="浏览路线" data-open="routes" data-icon="path"></button>
+   </div>
+  </section>
+  <section id="manual" hidden>
+   <div class="legend"><button class="selectRoute" data-open="routes" data-icon="point"><strong>传送到地标</strong><span data-icon="more"></span></button><span id="height">1.7 m</span></div>
+   <div class="transport manualKeys">
+    <button id="walk" class="glass" title="切换步行与飞行 · G" aria-pressed="false">自由飞行</button>
+    <span><kbd>WASD</kbd> 移动</span><span><kbd>Q</kbd> <kbd>E</kbd> 升降</span><span><kbd>Shift</kbd> 加速</span><span>拖动环顾 · 滚轮变焦</span>
+   </div>
+  </section>
+  <button id="smallMap" class="mapframe" data-open="routes" aria-label="展开街区地图">
+   <canvas id="miniMap"></canvas><i data-icon="wide"></i><span> N </span>
+  </button>
+ </div>
+ <div id="mobileSticks" hidden><div id="joy"><i></i></div><div><button class="glass square" id="ascend" data-icon="rise" aria-label="升高"></button><button class="glass square" id="descend" data-icon="rise" aria-label="降低"></button></div></div>
+ <button id="hide" data-icon="eye" class="square" title="隐藏界面 · H" aria-label="隐藏界面"></button>
+</div>
+<div id="shade" hidden></div>
+<section id="skyPanel" class="popup panel" aria-label="天气与时间" hidden>
+ <div class="panelTitle"><h2>天气与时间</h2><button class="x" data-icon="cross" aria-label="关闭"></button></div>
+ <div class="options climates">
+  <button data-weather="after" data-icon="after">雨后</button><button data-weather="rain" data-icon="rain">阵雨</button><button data-weather="grey" data-icon="cloud">阴天</button><button data-weather="clear" data-icon="sun">晴天</button><button data-weather="mist" data-icon="fog">薄雾</button>
+ </div>
+ <div class="timeRow"><span>东京时间</span><b id="local">16:36</b></div>
+ <input id="day" type="range" min="0" max="1439" value="996" step="1" aria-label="场景时间">
+ <div class="dayNames"><button data-hour="5.75">清晨</button><button data-hour="12">正午</button><button data-hour="18">黄昏</button><button data-hour="22">入夜</button></div>
+</section>
+<section id="settings" class="popup panel" aria-label="显示与操作" hidden>
+ <div class="panelTitle"><h2>显示与操作</h2><button class="x" data-icon="cross" aria-label="关闭"></button></div>
+ <h3>画质</h3>
+ <div class="options quality"><button data-quality="low">轻量</button><button data-quality="balanced">均衡</button><button data-quality="high">高画质</button><button data-quality="ultra">极致</button></div>
+ <div class="switch"><span>根据帧率调节分辨率</span><button role="switch" id="adaptive" aria-checked="true" aria-label="自动分辨率"></button></div>
+ <div class="switch"><span>显示帧率与绘制统计</span><button role="switch" id="showInfo" aria-checked="false" aria-label="显示绘制统计"></button></div>
+ <div class="switch"><span>自动接续相邻路线</span><button role="switch" id="through" aria-checked="true" aria-label="自动接续相邻路线"></button></div>
+ <div class="shortcuts">
+  <div><span>切换视角</span><kbd>V</kbd></div><div><span>暂停镜头</span><kbd>Space</kbd></div>
+  <div><span>路线地图</span><kbd>M</kbd></div><div><span>步行或飞行</span><kbd>G</kbd></div>
+  <div><span>隐藏界面</span><kbd>H</kbd></div><div><span>全屏</span><kbd>F</kbd></div>
+ </div>
+ <button class="menuRow" id="toAbout" data-open="credits">关于街区与素材来源<span data-icon="nextIcon"></span></button>
+</section>
+<section id="routes" class="panel large" aria-label="街区路线与机位" hidden>
+ <div class="picker">
+  <div class="panelTitle"><h2>探索秋叶原</h2><span class="total" id="total">34 条路线</span></div>
+  <div class="tabs"><button id="routeTab">自动路线</button><button id="spotTab">自由机位</button></div>
+  <label class="search" data-icon="search"><input id="query" type="search" autocomplete="off" placeholder="搜索街道、车站或路线编号"></label>
+  <div id="routeList"></div>
+ </div>
+ <div class="mapstage">
+  <canvas id="map" aria-label="路线地图"></canvas>
+  <span class="north">N<i></i></span>
+  <div class="mapTools"><button id="plus" aria-label="放大">+</button><button id="minus" aria-label="缩小">−</button><button id="center" data-icon="free" aria-label="居中"></button></div>
+  <div class="mapDetails"><h2 id="targetName"></h2><div id="distance"></div><div id="stations"></div><button id="choose" data-icon="play">开始游览</button></div>
+ </div>
+ <button class="x" data-icon="cross" aria-label="关闭"></button>
+</section>
+<section id="credits" class="panel about" aria-label="关于作品" hidden>
+ <div class="panelTitle"><span class="wordmark"><b lang="ja">秋葉原</b><small>AKIHABARA</small></span><button class="x" data-icon="cross" aria-label="关闭"></button></div>
+ <h2>雨の電気街</h2>
+ <p>从东京地铁日比谷线 H16 站 3 号出口出发，穿过 JR 东西自由通道，沿电器街走向中央通。34 条实景取材的摄影路线也覆盖站台、商铺、巷道、神田川和屋顶步道。</p>
+ <p>这是一座经过艺术重建的街区，取材跨越多个年份。建筑轮廓与部分立面依据国土交通省 Project PLATEAU 东京 23 区数据重建，已转换坐标并修改材质、体量和细部。店招、广告、室内与交通按场景需要重新设计。请勿用于现场导航。</p>
+ <p>游览时镜头会沿摄影轨迹自动前进。默认从 A 线接续到 Q、S 线，设置中可以关闭接续。切到自由视角可拖动环顾、升降和变焦。地面步行仅在采样范围内约束高度和障碍物，遇到楼梯或边界可改用飞行。</p>
+ <h3>制作与资料</h3>
+ <p>Blender · Cycles · Three.js · meshoptimizer · fflate<br>Project PLATEAU · CC BY 4.0<br>Poly Haven · Mint · CC0</p>
+ <div class="aboutLinks"><a href="credits.html" target="_blank" rel="noopener">取景与授权说明 ↗</a><button data-open="routes">浏览路线 →</button></div>
+</section>
+<div id="loading">
+ <div class="sceneCaption"><small>TOKYO &nbsp; / &nbsp; CHIYODA</small><h1 lang="ja">秋葉原</h1><span>AKIHABARA &nbsp; · &nbsp; 雨の電気街</span></div>
+ <div class="loadLine"><div><span id="loadLabel">准备街区</span><b id="loadNumber">0%</b></div><i><em id="fill"></em></i></div>
+</div>
+<div id="transition" hidden><span></span><b>切换机位</b></div>
+<div id="toast" role="status" hidden></div>
+<div id="stats" hidden></div>
+<section class="panel error" id="failure" role="alert" hidden><h2>未能启动三维街区</h2><p id="reason"></p><button id="reload">重新载入</button></section>
+<script src="media/index.js"></script>
+<script src="core.js?v=20261216-stable"></script>
+</body>
+</html>

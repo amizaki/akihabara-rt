@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+media/*.js -text -diff linguist-generated=true
+media/index.js text eol=lf linguist-generated=true
+core.js linguist-generated=true
+core.js.LEGAL.txt linguist-generated=true
+src/** linguist-generated=false
