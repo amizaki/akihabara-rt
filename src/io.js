@@ -16,22 +16,35 @@ globalThis.__akData=(id,text)=>{
  const item=waiting.get(id)
  if(!item)return
  waiting.delete(id)
- item.tag.remove()
+ item.tag?.remove()
  item.resolve(text)
 }
 export function raw(id){
  if(waiting.has(id))return waiting.get(id).promise
- const tag=document.createElement('script')
- let success
- const promise=new Promise((resolve,reject)=>{
-  success=resolve
-  tag.onerror=()=>{waiting.delete(id);tag.remove();reject(new Error('读取失败  media/'+id+'.js'))}
- })
- waiting.set(id,{promise,tag,resolve:success})
- tag.async=true
- tag.src='media/'+id+'.js'
- document.head.appendChild(tag)
- return promise
+ const item={attempt:0}
+ item.promise=new Promise((resolve,reject)=>Object.assign(item,{resolve,reject}))
+ waiting.set(id,item)
+ function request(){
+  const tag=item.tag=document.createElement('script')
+  // Each media script calls __akData before its load event. A load event
+  // without that callback also indicates an interrupted or invalid response.
+  tag.onload=tag.onerror=()=>{
+   if(waiting.get(id)!==item||item.tag!==tag)return
+   tag.remove();item.tag=null
+   if(globalThis.location?.protocol?.startsWith('http')&&item.attempt<2){
+    ++item.attempt
+    setTimeout(request,item.attempt*600)
+   }else{
+    waiting.delete(id)
+    item.reject(new Error('读取失败  media/'+id+'.js'))
+   }
+  }
+  tag.async=true
+  tag.src='media/'+id+'.js'+(item.attempt?'?retry='+item.attempt:'')
+  document.head.appendChild(tag)
+ }
+ request()
+ return item.promise
 }
 async function inflate(a){
  if(globalThis.DecompressionStream){
@@ -77,8 +90,8 @@ export async function geometry(id){
  if(cursor!==blob.byteLength)throw Error('网格解码长度错误 '+id)
  return result
 }
-export async function images(group,scale,progress){
- const [[W,H],depth,files]=config.images[group]
+export async function images(group,scale,progress,preview=false){
+ const [[W,H],depth,files]=preview?globalThis.__akPreview[group]:config.images[group]
  const w=Math.max(1,Math.round(W*scale)),h=Math.max(1,Math.round(H*scale))
  const dest=new Uint8Array(w*h*4*depth)
  const cvs=document.createElement('canvas');cvs.width=w;cvs.height=h
@@ -117,7 +130,19 @@ export async function images(group,scale,progress){
  tex.generateMipmaps=true;tex.needsUpdate=true;tex.flipY=false
  return tex
 }
-export async function lights(){
+export async function previewLights(){
+ const [data,cover]=await Promise.all([file('lightPreview'),file('roof')])
+ if(data.length!==192*160*36*4)throw Error('快速光照数据缺失')
+ const light=new T.Data3DTexture(data,192,160,36)
+ light.format=T.RGBAFormat
+ light.minFilter=light.magFilter=T.LinearFilter
+ light.needsUpdate=true
+ const roof=new T.DataTexture(cover,768,640)
+ roof.magFilter=roof.minFilter=T.LinearFilter
+ roof.needsUpdate=true
+ return {light,roof}
+}
+export async function lights(keepRoof){
  const width=768,height=640,depth=36
  const data=new Uint8Array(width*height*depth*4)
  const N=width*height*12
@@ -137,6 +162,7 @@ export async function lights(){
  light.format=T.RGBAFormat
  light.minFilter=light.magFilter=T.LinearFilter
  light.needsUpdate=true
+ if(keepRoof)return {light,roof:keepRoof}
  const roof=new T.DataTexture(await file('roof'),width,height)
  roof.magFilter=roof.minFilter=T.LinearFilter
  roof.needsUpdate=true

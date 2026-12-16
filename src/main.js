@@ -163,6 +163,7 @@ function tour(){
  if(walk.free||walk.pause)togglePlayback()
 }
 function ground(){
+ if(!walk.floor)return toast('正在读取步行路面，可先使用自由飞行。')
  if(!walk.walkToggle())toast('附近没有连续的可步行地面，请降到路面上方再试。')
  else toast(walk.grounded?'地面步行 · 高度随路面调整':'自由飞行 · Q / E 升降')
  openControl()
@@ -345,10 +346,11 @@ async function start(){
  if(!config)throw Error('找不到 media/index.js。请将网页与 media 文件夹保存在一起。')
  await microtask()
  engine=new Engine(canvas,fail,{quality:wants,hour,climate:initial,adaptive:!q.has('quality')})
- const meta=await value('district')
+ const quick=!!globalThis.__akPreview&&!q.has('full')
+ const [meta,groundData]=await Promise.all([value('district'),quick?null:file('walkway')])
  status(.038,'校准摄影轨迹')
  const tracks=await cameraTracks(meta)
- const heights=new Floor(meta,await file('walkway'))
+ const heights=groundData?new Floor(meta,groundData):null
  walk=new Traveller(meta,tracks,engine.main,heights)
  walk.linked=!q.has('single')
  const chosen=q.get('route')
@@ -361,8 +363,15 @@ async function start(){
  map=new MapBook(meta,walk,{route:(k,j)=>transfer(()=>walk.go(k,j)),spot:p=>transfer(()=>walk.visit(p))})
  resize();weather()
  status(.082,'整理灯光和材质')
- await engine.init(meta,(p,label)=>status(.082+.504*p,label))
- await engine.world.start(engine.main.position,p=>status(.586+.348*p,'装入街区模型'))
+ let tex=0,geo=0
+ const report=label=>status(.082+.504*tex+.348*geo,label)
+ const lighting=engine.init(meta,(p,label)=>{tex=p;report(label)},quick)
+ const blocks=()=>engine.world.start(engine.main.position,p=>{geo=p;report('装入街区模型')},quick)
+ const exit3=quick&&!shot&&walk.routeID==='A'&&walk.t<=4
+ if(quick){
+  const geometry=exit3?engine.world.opening().then(()=>{geo=1;report('3 号出口已就绪')}).catch(blocks):blocks()
+  await Promise.all([lighting,geometry])
+ }else{await lighting;await blocks()}
  status(.958,'建立反射与阴影')
  await microtask()
  engine.render(walk,.016)
@@ -374,6 +383,24 @@ async function start(){
  $('loading').classList.add('done')
  setTimeout(()=>$('loading').hidden=true,820)
  last=performance.now();started=true
- requestAnimationFrame(frame)
+ if(!quick){requestAnimationFrame(frame);return}
+ requestAnimationFrame(now=>{
+  frame(now)
+  if(halted)return
+  const stream=async()=>{
+   const status=$('districtStatus')
+   status.textContent='街区加载中'
+   const result=await Promise.allSettled([
+    engine.animateCrowd(meta),
+    file('walkway').then(data=>{walk.floor=new Floor(meta,data)}),
+    engine.refine()
+   ])
+   status.textContent='AKIHABARA'
+   engine.needsShadow=true
+   engine.samples=0
+   if(result.some(x=>x.status==='rejected'))toast('部分街区资源未能读取，可刷新重试。',5)
+  }
+  return stream().catch(fail)
+ })
 }
 start().catch(fail)

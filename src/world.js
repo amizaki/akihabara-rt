@@ -101,12 +101,33 @@ export class District{
    g.meshes.push(mesh)
   }
  }
+ async opening(){
+  const parts=await geometry('entry')
+  const byID=new Map(this.entries.map(e=>[e.id,e]))
+  for(const part of parts){
+   const e=byID.get(part.lod)
+   if(!e||e.layer===3)throw Error('出口分区索引不匹配')
+   e.meshes??=[]
+   e.draft=true
+   this.addPart(e,part)
+  }
+ }
+ release(e){
+  for(const {mesh} of e.meshes){
+   mesh.removeFromParent()
+   mesh.geometry.dispose()
+  }
+  e.meshes=null
+  if(!e.draft){this.cached-=e.bytes;this.loaded--}
+  e.draft=false
+ }
  load(e){
-  if(e.meshes)return Promise.resolve()
+  if(e.meshes&&!e.draft)return Promise.resolve()
   if(e.loading)return e.loading
   e.loading=(async()=>{
    try{
     const parts=await geometry(e.id)
+    if(e.draft)this.release(e)
     e.meshes=[]
     for(const a of parts)this.addPart(e,a)
     e.last=this.time
@@ -119,8 +140,8 @@ export class District{
   const rise=Math.max(0,z-7.)
   return [Math.min(1510,535+rise*6.5),Math.min(177,134+rise*.42),60]
  }
- wanted(p,near){
-  const range=this.range(p.z),cam=this.view
+ wanted(p,near,range=this.range(p.z)){
+  const cam=this.view
   const fr=cam&&this.camFrustum.setFromProjectionMatrix(this.matrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse))
   return e=>{
    if(e.layer===3)return true
@@ -128,8 +149,12 @@ export class District{
    return d<near[e.layer]||d<range[e.layer]&&(!fr||fr.intersectsBox(e.bb??=box(e.b)))
   }
  }
- async start(p,progress){
-  const initial=this.entries.filter(this.wanted(p,[174,94,48]))
+ async start(p,progress,quick=false){
+  // Prioritise the current street and its immediate surroundings. Keep the
+  // larger footprint for aerial cameras and for the optional full launch.
+  const near=quick && p.z<14
+  const visible=near?this.wanted(p,[26,18,10],[85,52,22]):this.wanted(p,[174,94,48])
+  const initial=this.entries.filter(e=>!(e.layer===3&&quick)&&visible(e))
   initial.sort((a,b)=>(b.layer===3)-(a.layer===3)||distanceToBounds(p,a.b)-distanceToBounds(p,b.b))
   let total=initial.reduce((s,e)=>s+e.bytes,0),done=0
   await parallel(initial,3,async e=>{
@@ -137,8 +162,15 @@ export class District{
    progress?.(done/total)
   })
  }
+ async loadCast(){
+  const pending=this.entries.filter(e=>e.layer===3&&!e.meshes)
+  // Two lanes, one for the crowd and the other for vehicles and street objects.
+  const order=['c343','c346','c344','c347','c345','c351','c352','c348','c353','c354','c349','c350']
+  pending.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id))
+  await parallel(pending,2,e=>this.load(e))
+ }
  async jump(p,progress){
-  const filter=this.wanted(p,[158,83,39]);const entries=this.entries.filter(e=>e.layer!==3&&!e.meshes&&filter(e))
+  const filter=this.wanted(p,[158,83,39]);const entries=this.entries.filter(e=>e.layer!==3&&(!e.meshes||e.draft)&&filter(e))
   let count=0
   if(!entries.length)return
   await parallel(entries,3,async e=>{await this.load(e);progress?.(++count/entries.length)})
@@ -153,13 +185,12 @@ export class District{
    const r=range[e.layer]+12
    if(d<r){
     e.last=this.time
-    if(!e.loading&&!e.meshes){e.priority=d/(r*.62)+e.layer*.097;q.push(e)}
-   }else if(e.layer>0&&e.meshes&&this.time-e.last>147&&d>r+34&&this.cached>91000000){
-    for(const row of e.meshes){
-     row.mesh.removeFromParent()
-     row.mesh.geometry.dispose()
+    if(!e.loading&&(!e.meshes||e.draft)){
+     e.priority=d/(r*.62)+e.layer*.097-(e.draft?.35:0)
+     q.push(e)
     }
-    e.meshes=null;this.cached-=e.bytes;this.loaded--
+   }else if(e.layer>0&&e.meshes&&this.time-e.last>147&&d>r+34&&this.cached>91000000){
+    this.release(e)
    }
   }
   q.sort((a,b)=>a.priority-b.priority)

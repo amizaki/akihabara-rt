@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {District} from './world.js'
-import {images,lights,materials,poseTextures,microtask} from './io.js'
+import {images,lights,previewLights,parallel,materials,poseTextures,microtask} from './io.js'
 import depth from './depth.glsl'
 import vertex from './street.vert.glsl'
 import surface from './street.frag.glsl'
@@ -171,33 +171,61 @@ export class Engine{
   this.width=0;this.height=0
   this.needsShadow=true;this.shadowOrigin=new V3(1e5,0,0);this.shadowAngle=0
  }
- async init(meta,progress){
+ uploadTexture(key,tex){
+  const prev=this.u[key].value
+  this.renderer.initTexture(tex)
+  if(this.renderer.properties.get(tex).__version===tex.version)tex.image.data=null
+  this.u[key].value=tex
+  prev?.dispose()
+ }
+ async animateCrowd(meta){
+  this.uploadTexture('gait',await poseTextures(meta))
+  await this.world.loadCast()
+ }
+ async refine(){
+  // Only one full texture array is decoded at a time to bound peak memory.
+  let failure
+  for(const refresh of this.upgrades){
+   await microtask()
+   try{await refresh();this.samples=0}catch(error){failure=error}
+  }
+  this.upgrades.length=0
+  if(failure)throw failure
+ }
+ async init(meta,progress,quick=false){
   const u=this.u,scale=this.cpu?.54:innerWidth<720?.63:this.quality==='low'?.72:1.
   let completed=0
+  this.upgrades=[]
   this.world=new District(meta,this.mat,this.opt);this.world.view=this.main
   const tasks=[
-   [12,'整合天空与店铺光照',async update=>{let l=await lights();u.volume.value=l.light;u.roof.value=l.roof}],
-   [6,'载入行人步态',async update=>{u.gait.value=await poseTextures(meta);u.materialTable.value=await materials()}],
+   [12,'整合天空与店铺光照',async update=>{let l=await (quick?previewLights():lights());u.volume.value=l.light;u.roof.value=l.roof}],
+   [6,'载入街区材质',async update=>{if(!quick)u.gait.value=await poseTextures(meta);u.materialTable.value=await materials()}],
   ]
   for(const [group,key,label,weight]of [[3,'akibamap','车站导视',8],[1,'signage','临街招牌',23],[2,'posters','商店橱窗',9],[4,'survey','实测建筑立面',6],[5,'peopleTex','行人与服装',5],[6,'concrete','金属与路面',9],[7,'skies','天空环境',3]]){
    tasks.push([weight,label,async update=>{
-    const tex=await images(group,Math.min(scale,this.maxTexture/(group===3?4096:2304)),update)
-    tex.anisotropy=this.quality==='low'?1:Math.min(4,this.renderer.capabilities.getMaxAnisotropy())
-    u[key].value=tex
-    this.renderer.initTexture(tex)
-    // Immutable data. The upload is synchronous and context loss requires a reload.
-    if(this.renderer.properties.get(tex).__version===tex.version)tex.image.data=null
+    const reduced=quick&&!!globalThis.__akPreview[group]
+    const install=async(small,report)=>{
+     const tex=await images(group,small?1:Math.min(scale,this.maxTexture/(group===3?4096:2304)),report,small)
+     tex.anisotropy=this.quality==='low'?1:Math.min(4,this.renderer.capabilities.getMaxAnisotropy())
+     this.uploadTexture(key,tex)
+    }
+    if(reduced)this.upgrades.push(()=>install(false))
+    await install(reduced,update)
    }])
   }
   const total=tasks.reduce((n,a)=>n+a[0],0)
-  for(const [weight,label,fn] of tasks){
-   progress(completed/total,label)
-   await fn(q=>progress((completed+weight*q)/total,label))
-   completed+=weight
+  if(quick)this.upgrades.push(async()=>this.uploadTexture('volume',(await lights(u.roof.value)).light))
+  await parallel(tasks,quick?2:1,async ([weight,label,fn])=>{
+   let current=0
+   const note=q=>{completed+=weight*(q-current);current=q;progress(completed/total,label)}
+   note(0)
+   await fn(note)
+   note(1)
    await microtask()
-  }
+  })
   for(const k of ['volume','roof','gait','materialTable']){
    const t=u[k].value
+   if(!t)continue
    this.renderer.initTexture(t)
    if(this.renderer.properties.get(t).__version===t.version)t.image.data=null
   }
@@ -330,7 +358,7 @@ export class Engine{
   const z=main.position.z
   if(z<-5.8||z>28.5)return
   const target=z-1.636
-  let plane=traveller.floor.sample(main.position.x,main.position.y,target)
+  let plane=traveller.floor?.sample(main.position.x,main.position.y,target)
   if(!Number.isFinite(plane))plane=(z>5.?target:.079)
   plane=z<.185?Math.min(-.1,Math.round(plane*20)*.05):z<3.9?.055:Math.round(plane*20)*.05
   this.mirrorFlip??=new M4()
