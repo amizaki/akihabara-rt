@@ -1,6 +1,6 @@
 # 雨后的秋叶原 · Akihabara After Rain
 
-**简体中文** · [English](README.en.md) · [下载完整项目 ZIP](https://github.com/amizaki/akihabara-rt/archive/refs/heads/main.zip)
+**[在线漫游](https://amizaki.github.io/akihabara-rt/)** · [暮色中的 Q 线](https://amizaki.github.io/akihabara-rt/?route=Q&hour=18.7&weather=after&single) · [English](README.en.md) · [下载完整项目 ZIP](https://github.com/amizaki/akihabara-rt/archive/refs/heads/main.zip)
 
 ![电器街的雨后路口，霓虹招牌和行人倒映在斑马线上](docs/images/electric-town.png)
 
@@ -9,6 +9,10 @@
 这座街区在 Blender 中制作，由 **Three.js 和 WebGL 2** 在浏览器中实时绘制。34 条摄影路线合计约 5.57 公里，部分路段重叠。你也可以直接跳到 878 个预设机位之一，观察行人、车流、列车和天气。以下画面和地图均取自网页版。
 
 ## 先走一段
+
+直接[从秋叶原站 3 号出口出发](https://amizaki.github.io/akihabara-rt/)，无需下载或登录。推荐使用支持 WebGL 2 的桌面浏览器。默认入口先显示街景，左上角显示「街区加载中」时，后台正在读取行人、车流和高清材质。远处建筑会随位置加载。完整游览的数据量较大，建议在 Wi-Fi 下体验。
+
+也可以离线漫游。
 
 1. [下载 ZIP](https://github.com/amizaki/akihabara-rt/archive/refs/heads/main.zip)，完整解压，保留 `media/` 文件夹。
 2. 用支持 WebGL 2 的桌面浏览器打开**根目录的 `index.html`**。可以离线运行，无需启动服务器、安装 Node.js 或 Blender。
@@ -63,6 +67,8 @@ npm run test:assets
 - [src/main.js](src/main.js) 管理界面与输入。[flow.js](src/flow.js) 处理摄影机、行人、交通和路线衔接。
 - [engine.js](src/engine.js) 与 [街道着色器](src/street.frag.glsl) 负责光照、反射和湿路面。[world.js](src/world.js) 按相机位置装载场景区块。
 - [media/](media/) 包含导出的几何、纹理、光照、导航和动画数据。构建脚本使用这些数据，将客户端打包成 `core.js`，并同步入口页、样式和图标。仓库不含 Blender 母工程和视频。
+- GitHub Pages 从 `main` 的根目录发布。默认 A 线开场使用 `media/entry.js`，每个区块加载后都会替换对应的简化模型。加上 `?full` 可在进入街区前读取完整的首帧资源。
+- 快速加载资源已随仓库发布。修改原始数据后，运行 `node prepare-entry.mjs` 重建出口模型。要重新生成低分辨率贴图和光照，可先运行 `npm install --no-save --package-lock=false @napi-rs/canvas@0.1.85`，再运行 `node prepare.mjs`。
 - 两组测试分别检查路线与自动衔接、几何数据与索引。修改网页后请在浏览器中复查画面。要复现开篇机位，在地址栏的 `index.html` 后添加 `?route=A&t=188&hour=16.6&weather=after&pause`。
 
 ## 取景与署名

@@ -1,6 +1,6 @@
 # Akihabara After Rain
 
-[简体中文](README.md) · **English** · [Download the full project](https://github.com/amizaki/akihabara-rt/archive/refs/heads/main.zip)
+**[Walk online](https://amizaki.github.io/akihabara-rt/)** · [Route Q at dusk](https://amizaki.github.io/akihabara-rt/?route=Q&hour=18.7&weather=after&single) · [简体中文](README.md) · [Download the full project](https://github.com/amizaki/akihabara-rt/archive/refs/heads/main.zip)
 
 ![Pedestrians cross a wet street in Electric Town, with shop signs reflected in the asphalt](docs/images/electric-town.png)
 
@@ -9,6 +9,10 @@ Come up the stairs at **Exit 3 of Akihabara Station** on the Hibiya Line. Cross 
 Built in Blender, the district runs in real time in **Three.js and WebGL 2**. Its 34 camera routes cover about 5.57 km in total, including overlaps. Pick any of 878 viewpoints to watch pedestrians, traffic, trains and changing weather. The images and map below come from the web viewer.
 
 ## Take a first walk
+
+[Start at Exit 3](https://amizaki.github.io/akihabara-rt/) in a desktop browser with WebGL 2. No sign-in or download is required. The viewer shows the station first. While 街区加载中 appears in the upper left, the viewer loads pedestrians, traffic and sharper textures in the background. Distant buildings stream as you move. Wi-Fi is recommended for the full walk.
+
+To explore offline, follow these steps.
 
 1. [Download the ZIP](https://github.com/amizaki/akihabara-rt/archive/refs/heads/main.zip) and extract the entire folder. Keep `media/` in place.
 2. Open **`index.html` at the repository root** in a desktop browser with WebGL 2. Once downloaded, the viewer runs offline without a server, Node.js or Blender.
@@ -63,6 +67,8 @@ npm run test:assets
 - [src/main.js](src/main.js) handles input and controls. [flow.js](src/flow.js) drives the camera, pedestrians, traffic and transitions between routes.
 - [engine.js](src/engine.js) and the [street shader](src/street.frag.glsl) handle lighting, reflections and wet surfaces. [world.js](src/world.js) loads scene tiles around the camera.
 - [media/](media/) contains exported geometry, textures, lighting, navigation and animation. The build reuses these assets, bundles the client into `core.js` and copies the HTML, CSS and icon. The Blender master file and video are outside this repository.
+- GitHub Pages serves the root of `main`. Route A starts with `media/entry.js`, then replaces each preview tile with the full model. Append `?full` to load the original startup set before the first frame.
+- Preview assets are included. After changing the source assets, run `node prepare-entry.mjs` to rebuild the station geometry. To recreate the texture and lighting previews, run `npm install --no-save --package-lock=false @napi-rs/canvas@0.1.85` followed by `node prepare.mjs`.
 - The two test suites check camera travel and route transitions, then geometry and indices. Check visual changes in a browser. To reproduce the opening shot, append `?route=A&t=188&hour=16.6&weather=after&pause` to `index.html` in the address bar.
 
 ## Sources and credits
