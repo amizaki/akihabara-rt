@@ -14,7 +14,7 @@
 <link rel="preload" as="image" href="media/arrival.jpg">
 <link rel="preload" as="script" href="media/district.js">
 <link rel="preload" as="script" href="media/tracks.js">
-<link rel="stylesheet" href="walk.css">
+<link rel="stylesheet" href="walk.css?v=film-q">
 <title>秋葉原 · 雨の電気街 | Akihabara After Rain</title>
 </head>
 <body>
@@ -52,6 +52,7 @@
    <span class="station"><span>H</span>16</span>
    <span class="wordmark"><b lang="ja">秋葉原</b><small id="districtStatus">AKIHABARA</small></span>
   </button>
+  <a class="glass watch" href="film.html" aria-label="观看 Q 线漫游短片，2 分 39 秒">漫游短片</a>
   <nav class="glass mode" aria-label="摄像机模式">
    <button id="tour" title="自动沿摄影轨迹游览 · V" data-icon="film" aria-pressed="true">游览视角</button>
    <button id="pilot" title="自由移动与环顾 · V" data-icon="free" aria-pressed="false">自由视角</button>
@@ -124,6 +125,7 @@
   <div><span>路线地图</span><kbd>M</kbd></div><div><span>步行或飞行</span><kbd>G</kbd></div>
   <div><span>隐藏界面</span><kbd>H</kbd></div><div><span>全屏</span><kbd>F</kbd></div>
  </div>
+ <a class="menuRow filmLink" href="film.html">观看 Q 线漫游短片 · 02:39<span data-icon="nextIcon"></span></a>
  <button class="menuRow" id="toAbout" data-open="credits">关于街区与素材来源<span data-icon="nextIcon"></span></button>
 </section>
 <section id="routes" class="panel large" aria-label="街区路线与机位" hidden>
@@ -152,13 +154,14 @@
  <div class="aboutLinks"><a href="credits.html" target="_blank" rel="noopener">取景与授权说明 ↗</a><button data-open="routes">浏览路线 →</button></div>
 </section>
 <div id="loading">
+ <a class="glass watch" href="film.html">观看短片 · 02:39</a>
  <div class="sceneCaption"><small>TOKYO &nbsp; / &nbsp; CHIYODA</small><h1 lang="ja">秋葉原</h1><span>AKIHABARA &nbsp; · &nbsp; 雨の電気街</span></div>
  <div class="loadLine"><div><span id="loadLabel">准备街区</span><b id="loadNumber">0%</b></div><i><em id="fill"></em></i></div>
 </div>
 <div id="transition" hidden><span></span><b>切换机位</b></div>
 <div id="toast" role="status" hidden></div>
 <div id="stats" hidden></div>
-<section class="panel error" id="failure" role="alert" hidden><h2>未能启动三维街区</h2><p id="reason"></p><button id="reload">重新载入</button></section>
+<section class="panel error" id="failure" role="alert" hidden><h2>未能启动三维街区</h2><p id="reason"></p><button id="reload">重新载入</button> <a class="watch" href="film.html">观看短片 · 02:39</a></section>
 <script src="media/index.js"></script>
 <script src="media/preview.js"></script>
 <script src="core.js?v=exit3-2"></script>

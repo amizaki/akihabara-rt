@@ -159,6 +159,13 @@ h3{font-weight:500;color:#c6cfd3;font-size:13px;margin:18px 0 11px}
 .about a,.aboutLinks button{color:var(--gold);font-size:13px;text-decoration:none}
 #loading{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;background:linear-gradient(0deg,rgba(6,11,17,.94) 0%,rgba(5,11,15,.22) 70%),linear-gradient(90deg,#0711197d,transparent),#101820 url(media/arrival.jpg) 50% 50%/cover no-repeat;z-index:4;transition:opacity .73s;pointer-events:none;padding:clamp(28px,6vw,92px)}
 #loading.done{opacity:0}
+.watch{display:inline-flex;align-items:center;gap:9px;padding:0 15px;height:42px;border-radius:24px;pointer-events:auto;text-decoration:none;font-size:13px;font-weight:600}
+.watch:before{content:"";border:solid transparent;border-width:6px 0 6px 10px;border-left-color:var(--gold)}
+.bar .watch{position:absolute;left:178px}
+#loading .watch{position:absolute;right:var(--pad);top:max(22px,env(safe-area-inset-top))}
+#loading.done .watch{visibility:hidden}
+.filmLink{text-decoration:none;color:var(--gold)}
+@media(max-width:1100px),(max-height:520px){.bar .watch{display:none}}
 .sceneCaption h1{font:700 clamp(56px,8vw,136px)/1.2 "Hiragino Mincho ProN","Songti SC",serif;letter-spacing:.036em;margin:18px 0;line-height:1.2;text-shadow:0 1px 16px #070f1852}
 .sceneCaption small,.sceneCaption span,.loadLine{font-size:12px;letter-spacing:3px;font-weight:500}
 .sceneCaption small{font-size:11px;letter-spacing:3px;color:var(--gold)}

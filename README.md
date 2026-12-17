@@ -2,7 +2,11 @@
 
 **[在线漫游](https://amizaki.github.io/akihabara-rt/)** · [暮色中的 Q 线](https://amizaki.github.io/akihabara-rt/?route=Q&hour=18.7&weather=after&single) · [English](README.en.md) · [下载完整项目 ZIP](https://github.com/amizaki/akihabara-rt/archive/refs/heads/main.zip)
 
-![电器街的雨后路口，霓虹招牌和行人倒映在斑马线上](docs/images/electric-town.png)
+**[▶ 在线看完整版 · 2 分 39 秒](https://amizaki.github.io/akihabara-rt/film.html)** · [下载 1080p 原片 · 244 MB](https://github.com/amizaki/akihabara-rt/releases/download/route-q-v1.0/Akihabara-Route-Q.mp4)
+
+这段 30 秒预告从中央通的车灯拍到零件街的灯笼。完整版有 8 个章节，看到喜欢的路口，可以从那里进入三维街区继续走。
+
+https://github.com/user-attachments/assets/2f7fe86f-83cb-44ae-8741-aa2c29c428d9
 
 从日比谷线秋叶原站 **3 号出口** 走上街面，穿过 JR 站房，沿着电器街的招牌走到中央通。走到一半，按 **V** 接管镜头，转进零件店旁的小巷，或者飞到总武线高架旁等一列车经过。
 
@@ -24,7 +28,9 @@
 | --- | --- |
 | ![站前拱廊的灯箱、商铺与换乘通道](docs/images/station.png) | ![黄色路线从秋叶原公园经过车站，向西转上中央通](docs/images/route-a.png) |
 
-站前拱廊的冷白灯一直延伸到店铺上方。沿黄色路线向西走，约 **01:57** 进入东西自由通道，**02:38** 到达电器街口。将进度拖到 **03:08**，就能找到开篇照片里的斑马线。想看更窄的街巷，可以接着走 Q 线和 S 线。
+站前拱廊的冷白灯一直延伸到店铺上方。沿黄色路线向西走，约 **01:57** 进入东西自由通道，**02:38** 到达电器街口。将进度拖到 **03:08**，就能找到下图中的斑马线。想看更窄的街巷，可以接着走 Q 线和 S 线。
+
+![电器街的雨后路口，霓虹招牌和行人倒映在斑马线上](docs/images/electric-town.png)
 
 ### P 线 · 同一个路口，两种光线
 
@@ -66,10 +72,10 @@ npm run test:assets
 
 - [src/main.js](src/main.js) 管理界面与输入。[flow.js](src/flow.js) 处理摄影机、行人、交通和路线衔接。
 - [engine.js](src/engine.js) 与 [街道着色器](src/street.frag.glsl) 负责光照、反射和湿路面。[world.js](src/world.js) 按相机位置装载场景区块。
-- [media/](media/) 包含导出的几何、纹理、光照、导航和动画数据。构建脚本使用这些数据，将客户端打包成 `core.js`，并同步入口页、样式和图标。仓库不含 Blender 母工程和视频。
+- [media/](media/) 包含导出的几何、纹理、光照、导航和动画数据。构建脚本使用这些数据，将客户端打包成 `core.js`，并同步入口页、样式和图标。[影片播放页](film.html)使用仓库内的 720p 版本。[1080p 原片](https://github.com/amizaki/akihabara-rt/releases/tag/route-q-v1.0)单独放在 Releases，Blender 母工程未上传。
 - GitHub Pages 从 `main` 的根目录发布。默认 A 线开场使用 `media/entry.js`，每个区块加载后都会替换对应的简化模型。加上 `?full` 可在进入街区前读取完整的首帧资源。
 - 快速加载资源已随仓库发布。修改原始数据后，运行 `node prepare-entry.mjs` 重建出口模型。要重新生成低分辨率贴图和光照，可先运行 `npm install --no-save --package-lock=false @napi-rs/canvas@0.1.85`，再运行 `node prepare.mjs`。
-- 两组测试分别检查路线与自动衔接、几何数据与索引。修改网页后请在浏览器中复查画面。要复现开篇机位，在地址栏的 `index.html` 后添加 `?route=A&t=188&hour=16.6&weather=after&pause`。
+- 两组测试分别检查路线与自动衔接、几何数据与索引。修改网页后请在浏览器中复查画面。要复现 A 线斑马线机位，在地址栏的 `index.html` 后添加 `?route=A&t=188&hour=16.6&weather=after&pause`。
 
 ## 取景与署名
 
