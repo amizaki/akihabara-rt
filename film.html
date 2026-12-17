@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101318">
+<title>雨后的秋叶原 · Q 线漫游 | Akihabara After Rain</title>
+<meta name="description" content="2 分 39 秒，沿着中央通的车灯走进零件街。Watch the full Route Q film and step into the same streets in 3D.">
+<meta property="og:title" content="雨后的秋叶原 · Q 线漫游 / Akihabara After Rain">
+<meta property="og:type" content="video.other">
+<meta property="og:description" content="中央通 → 零件街 → 骏河屋 · A 2:39 walk through Tokyo’s Electric Town.">
+<meta property="og:image" content="https://amizaki.github.io/akihabara-rt/route-q.jpg">
+<meta property="og:video" content="https://amizaki.github.io/akihabara-rt/route-q-720.mp4">
+<meta property="og:video:type" content="video/mp4">
+<link rel="icon" href="mark.svg">
+<style>
+*{box-sizing:border-box}
+:root{font-family:"Avenir Next",Inter,"PingFang SC","Hiragino Sans",system-ui,sans-serif;color:#f6f5ee;background:#101318;--gold:#ffda68;--sub:#a3acbb;--line:#ffffff23;--ink:#121518;font-variant-numeric:tabular-nums}
+body{margin:0;background:radial-gradient(ellipse at 15% 15%,#24262b 0,transparent 72%);min-height:100vh}
+a,button{font:inherit;color:inherit;cursor:pointer}
+a{text-decoration:none}
+button{border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+a:hover,button:hover{color:var(--gold)}
+[hidden]{display:none!important}
+main{margin:auto;width:min(94%,1510px);padding:clamp(18px,4.2vh,64px) 0 24px}
+header,.title,.links,footer,.metadata{display:flex;align-items:center}
+header,footer,.metadata{justify-content:space-between;gap:18px}
+header{margin-bottom:clamp(22px,3.6vh,48px)}
+.title{gap:18px}.roundel{height:54px;width:54px;border:4px solid var(--gold);color:var(--gold);display:grid;place-items:center;border-radius:50%;font:700 30px/1 "Helvetica Neue",Arial,sans-serif}
+h1{margin:0 0 6px;font-size:clamp(23px,2.1vw,36px);font-weight:600;line-height:1.17;letter-spacing:.04em}
+.eyebrow{margin:0;color:var(--sub);font:600 11px/1.4 "Helvetica Neue",Arial,sans-serif;letter-spacing:.19em}
+#lang{font-size:14px;border-bottom:1px solid #ffffff65;padding:4px 0;white-space:nowrap;align-self:center}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(245px,21.5vw,338px);gap:clamp(22px,3vw,54px)}
+.screen{position:relative;aspect-ratio:16/9;background:#08090c;overflow:hidden;border-radius:7px;box-shadow:0 16px 40px #0003}
+video{display:block;width:100%;height:100%;object-fit:contain}
+#start{position:absolute;top:50%;left:50%;translate:-50% -50%;width:clamp(56px,6vw,86px);aspect-ratio:1;border-radius:50%;border:1px solid #ffffffb0;background:#0d1119bf;backdrop-filter:blur(10px);display:grid;place-items:center}
+#start:after{content:"";border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent currentColor;margin-left:4px}
+#start:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.metadata{margin-top:22px;font-size:14px;flex-wrap:wrap}
+.links{gap:16px;flex-wrap:wrap}
+#walk{display:inline-flex;gap:18px;align-items:center;padding:12px 20px;border-radius:32px;font-weight:650;color:var(--ink);background:var(--gold)}
+#walk:hover{background:#ffeaad}
+#master{border-bottom:1px solid #ffffff5e;padding-block:5px}
+#master small{font-size:12px;color:var(--sub);margin-left:5px}
+.stats{color:var(--sub);font:500 12px/1.5 "Helvetica Neue",Arial,sans-serif;letter-spacing:.04em}
+aside{display:flex;flex-direction:column}
+h2{margin:0;padding:3px 0 18px;display:flex;align-items:baseline;justify-content:space-between;font-size:17px;font-weight:600}
+#counter{color:var(--gold);font-size:12px;letter-spacing:.12em}
+#stops{display:grid;grid-template-rows:repeat(8,minmax(44px,1fr));flex:1}
+#stops button{width:100%;display:flex;align-items:center;text-align:left;gap:19px;padding:4px 0;border-top:1px solid var(--line);font-size:15px}
+#stops button:last-child{border-bottom:1px solid var(--line)}
+#stops time{color:var(--sub);font:500 13px/1.3 ui-monospace,monospace}
+#stops button[aria-current],#stops button[aria-current] time{color:var(--gold)}
+#stops button[aria-current]:after{content:"";width:6px;height:6px;border-radius:100%;background:var(--gold);margin-left:auto}
+footer{margin-top:clamp(28px,5vh,66px);padding:20px 0;border-top:1px solid var(--line);font-size:13px;color:var(--sub);flex-wrap:wrap}
+footer a{padding:7px 0}
+#problem{padding:8px 0;font-size:14px;color:var(--gold)}
+@media(max-width:940px){
+ main{width:min(92%,815px)}.stage{grid-template-columns:1fr;gap:30px}
+ #stops{grid-template-rows:none;grid-template-columns:1fr 1fr;column-gap:25px}
+ #stops button{min-height:52px}#stops button:nth-last-child(2){border-bottom:1px solid var(--line)}
+ .metadata{margin-top:17px}.stats{display:none}
+}
+@media(max-width:600px){
+ main{width:100%;padding:20px 0}
+ header,.metadata,aside,footer,#problem{margin-inline:17px}
+ .title{gap:12px}.roundel{width:39px;height:39px;border-width:3px;font-size:22px}
+ h1{font-size:20px}.eyebrow{font-size:9px;letter-spacing:.12em}
+ .metadata{gap:10px;font-size:13px}.screen{border-radius:0}
+ #walk{gap:8px;padding:11px 14px}
+ #master small{display:none}
+ #stops{column-gap:14px}
+ #stops button{font-size:13px;gap:8px;min-height:50px;line-height:1.35}
+ #stops time{font-size:11px}#stops button[aria-current]:after{display:none}
+ h2{padding-bottom:12px;font-size:16px}
+ .stage{gap:24px}footer{margin-top:24px;gap:5px 16px;font-size:12px}
+}
+@media(max-width:390px){.eyebrow{font-size:8px;letter-spacing:.05em}#lang{font-size:12px}h1{font-size:17px}.roundel{width:34px;height:34px}.title{gap:8px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="title"><span class="roundel" aria-hidden="true">Q</span><div>
+ <h1 data-en="Akihabara After Rain">雨后的秋叶原</h1>
+ <p class="eyebrow" data-en="TOKYO &nbsp; / &nbsp; ROUTE Q &nbsp; · &nbsp; 02:39">AKIHABARA AFTER RAIN &nbsp; / &nbsp; 02:39</p>
+ </div></div>
+ <button id="lang" hidden>English</button>
+</header>
+<section class="stage">
+ <div>
+  <div class="screen">
+   <video id="film" controls playsinline preload="none" poster="route-q.jpg" width="1280" height="720" aria-label="雨后的秋叶原 · Q 线漫游" src="route-q-720.mp4">
+    <a href="route-q-720.mp4">观看影片 · Watch film</a>
+   </video>
+   <button id="start" aria-label="播放影片" hidden></button>
+  </div>
+  <p id="problem" role="status" hidden data-en="This browser could not play the film. Download the original MP4 below.">浏览器未能播放影片，可以下载下方的 MP4 原片观看。</p>
+  <div class="metadata">
+   <a id="walk" href="index.html?route=Q&amp;weather=after&amp;hour=18.625&amp;single"><span data-en="Step into 3D here">从这里进入 3D</span><span aria-hidden="true">→</span></a>
+   <span class="stats">720p &nbsp; / &nbsp; 24 FPS &nbsp; / &nbsp; STEREO</span>
+   <a id="master" href="https://github.com/amizaki/akihabara-rt/releases/download/route-q-v1.0/Akihabara-Route-Q.mp4"><span data-en="Download 1080p">下载 1080p 原片</span><small>244 MB</small> ↓</a>
+  </div>
+ </div>
+ <aside id="list" hidden>
+  <h2><span data-en="Chapters">沿途章节</span><span id="counter">01 / 08</span></h2>
+  <div id="stops"></div>
+ </aside>
+</section>
+<footer>
+ <a href="index.html" data-en="← Start at Akihabara Station">← 从秋叶原站开始漫游</a>
+ <div class="links"><a href="credits.html" data-en="Sources and credits">取景与署名</a><a href="https://github.com/amizaki/akihabara-rt">GitHub ↗</a></div>
+</footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id)
+const film=byId('film'),play=byId('start'),lang=byId('lang'),walk=byId('walk')
+const chapters=[
+ [0,'中央通','Chūō-dōri'],[328,'神田明神通','Kanda Myōjin Street'],
+ [696,'外神田三丁目','Sotokanda 3-chōme'],[1408,'秋叶原会展中心','Belle Salle Akihabara'],
+ [1994,'街角广场','Street plaza'],[2376,'零件街','Junk Street'],
+ [3060,'后巷','Backstreets'],[3577,'骏河屋','Surugaya']
+]
+const pad=n=>String(n).padStart(2,'0')
+const url=new URL(location.href)
+let english=url.searchParams.get('lang')==='en'
+const words=[...document.querySelectorAll('[data-en]')].map(el=>[el,el.textContent,el.dataset.en])
+const textTracks=film.addTextTrack('captions','街声 · Street sounds')
+textTracks.mode='disabled'
+function captions(){
+ if(!window.VTTCue)return
+ const mode=textTracks.mode
+ textTracks.mode='hidden'
+ for(const cue of Array.from(textTracks.cues||[]))textTracks.removeCue(cue)
+ for(const [s,e,zh,en] of [[1,6,'雨后的车流声，轻柔的电钢琴声','Tyres on wet asphalt and soft electric piano'],[15,20,'车辆从近处驶过','A vehicle passes nearby'],[45,51,'脚步声和远处的车流','Footsteps over distant traffic'],[61,67,'廊檐下的脚步带着回声','Footsteps echo in the arcade'],[90,94,'街角响起自行车铃','A bicycle bell rings at the corner'],[108,113,'脚步、人群和店铺里的声响','Footsteps, voices and sounds from the shops'],[145,151,'脚步声中渐渐响起音乐','Music rises over footsteps'],[155,159,'街声渐远','Street sounds fade away']]){
+  textTracks.addCue(new VTTCue(s,e,'['+(english?en:zh)+']'))
+ }
+ textTracks.mode=mode
+}
+let jump=null
+function run(){
+ const request=film.play()
+ if(request)request.catch(err=>{if(err.name!=='AbortError')play.hidden=!!film.error})
+}
+function seek(t){
+ jump=t
+ if(film.readyState>0){film.currentTime=t;jump=null}
+ else if(film.networkState===HTMLMediaElement.NETWORK_EMPTY)film.load()
+ run()
+}
+const buttons=chapters.map(([f],i)=>{
+ const s=Math.round(f/24)
+ const b=document.createElement('button'),time=document.createElement('time')
+ time.textContent=pad(Math.floor(s/60))+':'+pad(s%60)
+ time.dateTime='PT'+(f/24).toFixed(3)+'S'
+ b.append(time,document.createElement('span'))
+ byId('stops').append(b)
+ b.onclick=()=>seek(f/24)
+ return b
+})
+function translate(){
+ document.documentElement.lang=english?'en':'zh-CN'
+ for(const [el,zh,en] of words)el.textContent=english?en:zh
+ lang.textContent=english?'简体中文':'English'
+ document.title=english?'Akihabara After Rain · Route Q':'雨后的秋叶原 · Q 线漫游'
+ film.setAttribute('aria-label',document.title)
+ play.setAttribute('aria-label',english?'Play film':'播放影片')
+ buttons.forEach((b,i)=>b.lastElementChild.textContent=chapters[i][english?2:1])
+ captions()
+}
+lang.onclick=()=>{
+ english=!english
+ translate()
+ if(english)url.searchParams.set('lang','en')
+ else url.searchParams.delete('lang')
+ if(location.protocol!=='file:')history.replaceState(null,'',url.href)
+}
+let current=-1
+function sync(){
+ const t=Math.min(film.currentTime||0,159.208)
+ let active=0
+ while(active+1<chapters.length&&chapters[active+1][0]<=t*24+.01)active++
+ if(current!==active){
+  if(current>=0)buttons[current].removeAttribute('aria-current')
+  buttons[active].setAttribute('aria-current','true')
+  byId('counter').textContent=pad(active+1)+' / 08'
+  current=active
+ }
+ const fraction=t/159.208
+ const hour=18.625+.42*fraction*fraction*(3-2*fraction)
+ walk.href='index.html?route=Q&weather=after&single&hour='+hour.toFixed(4)+'&t='+t.toFixed(3)
+}
+film.addEventListener('loadedmetadata',()=>{if(jump!==null){film.currentTime=jump;jump=null}})
+film.addEventListener('play',()=>{play.hidden=true;byId('problem').hidden=true})
+film.addEventListener('error',()=>{byId('problem').hidden=false;play.hidden=true})
+film.addEventListener('ended',()=>{play.hidden=false})
+for(const event of ['timeupdate','seeked','pause'])film.addEventListener(event,sync)
+walk.addEventListener('click',sync)
+play.onclick=run
+translate()
+sync()
+byId('list').hidden=lang.hidden=play.hidden=false
+</script>
+</body>
+</html>
